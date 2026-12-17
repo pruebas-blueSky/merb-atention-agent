@@ -1,0 +1,15 @@
+[Unit]
+Description=MERB Atencion WhatsApp bridge (Mistral Agents SDK)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/merb-atencion/bridge
+ExecStart=/opt/merb-atencion/bridge/.venv/bin/uvicorn bridge:app --host 127.0.0.1 --port 8788
+Environment=MERB_AGENT_NAME=merb-atencion
+EnvironmentFile=/opt/merb-atencion/bridge/.env
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
